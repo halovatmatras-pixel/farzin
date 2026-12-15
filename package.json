@@ -1,0 +1,13 @@
+{
+  "name": "farzin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python -m http.server 5173 --directory www",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "chess.js": "1.4.0"
+  }
+}

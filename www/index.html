@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0E1A22">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Farzin">
+  <title>Farzin — shaxmat</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="icon" href="icon-180.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Farzin</h1>
+      <p id="status" role="status" aria-live="polite"></p>
+    </header>
+
+    <div class="settings">
+      <label>Rejim
+        <select id="mode">
+          <option value="bot">Bot bilan</option>
+          <option value="analysis">Tahlil</option>
+        </select>
+      </label>
+      <label>Rangim
+        <select id="side">
+          <option value="w">Oq</option>
+          <option value="b">Qora</option>
+        </select>
+      </label>
+      <label>Daraja
+        <select id="level">
+          <option value="1">Oson</option>
+          <option value="3" selected>O‘rta</option>
+          <option value="4">Kuchli</option>
+        </select>
+      </label>
+    </div>
+
+    <div id="eval" class="eval" hidden>
+      <div id="evalFill"></div>
+      <span id="evalText"></span>
+    </div>
+
+    <div id="board" class="board" aria-label="Shaxmat taxtasi"></div>
+
+    <p id="hint" class="hint"></p>
+    <ol id="moves" class="moves" aria-label="Yurishlar"></ol>
+
+    <nav class="tools" aria-label="Amallar">
+      <button id="new" type="button">Yangi</button>
+      <button id="undo" type="button">Ortga</button>
+      <button id="flip" type="button">Aylantirish</button>
+      <button id="copy" type="button">PGN</button>
+      <button id="load" type="button">Yuklash</button>
+    </nav>
+  </main>
+
+  <dialog id="promo" aria-label="Piyodani almashtirish">
+    <form method="dialog" class="promo">
+      <button value="q" aria-label="Farzin">♛&#xFE0E;</button>
+      <button value="r" aria-label="Rux">♜&#xFE0E;</button>
+      <button value="b" aria-label="Fil">♝&#xFE0E;</button>
+      <button value="n" aria-label="Ot">♞&#xFE0E;</button>
+    </form>
+  </dialog>
+
+  <dialog id="loadDlg">
+    <form method="dialog" class="load">
+      <label for="loadText">FEN yoki PGN matnini qo‘ying</label>
+      <textarea id="loadText" rows="6" spellcheck="false"></textarea>
+      <p id="loadErr" role="alert"></p>
+      <div class="row">
+        <button value="cancel">Bekor qilish</button>
+        <button id="loadOk" value="ok" class="primary">Yuklash</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
