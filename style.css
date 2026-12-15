@@ -1,0 +1,150 @@
+:root {
+  --ink: #0e1a22;
+  --panel: #16262f;
+  --line: #27404c;
+  --text: #efe8d8;
+  --muted: #9bb0ba;
+  --sand: #eadfc8;
+  --lapis: #2f6f7e;
+  --saffron: #e3a72f;
+  --mint: #6fe0cf;
+  --board: min(100vw - 24px, 100dvh - 330px, 560px);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--text);
+  font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+main {
+  width: max(var(--board), 300px);
+  margin: 0 auto;
+  padding: calc(12px + env(safe-area-inset-top)) 0 calc(12px + env(safe-area-inset-bottom));
+  display: grid;
+  gap: 10px;
+}
+
+header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: .04em; color: var(--saffron); }
+#status { margin: 0; color: var(--muted); font-size: 15px; text-align: right; }
+
+.settings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.settings label { display: grid; gap: 4px; font-size: 12px; color: var(--muted); }
+
+select, button, textarea { font: inherit; color: var(--text); }
+select, .tools button, .load button {
+  min-height: 44px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0 10px;
+}
+select:disabled { opacity: .45; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--mint); outline-offset: 2px; }
+
+.eval { position: relative; height: 22px; border-radius: 6px; overflow: hidden; background: #0a1319; border: 1px solid var(--line); }
+#evalFill { height: 100%; width: 50%; background: var(--sand); transition: width .25s; }
+#evalText { position: absolute; inset: 0; display: grid; place-items: center; font-size: 13px; font-weight: 700; color: #fff; mix-blend-mode: difference; }
+
+.board {
+  width: var(--board);
+  min-width: 300px;
+  aspect-ratio: 1;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  border-radius: 10px;
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.sq {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  font-size: 9.6cqw;
+  line-height: 1;
+  font-family: "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols 2", sans-serif;
+}
+.sq.light { background-color: var(--sand); }
+.sq.dark { background-color: var(--lapis); }
+/* fill painted over the stroke, otherwise the outline swallows the glyph and the colours read inverted */
+.sq.pc-w { color: #fffdf6; -webkit-text-stroke: .55cqw #10181d; paint-order: stroke fill; }
+.sq.pc-b { color: #121b21; -webkit-text-stroke: .4cqw #f3ead6; paint-order: stroke fill; }
+.sq:focus-visible { outline-offset: -3px; z-index: 1; }
+
+.sq.last { box-shadow: inset 0 0 0 100vmax rgb(227 167 47 / .38); }
+.sq.selected { box-shadow: inset 0 0 0 100vmax rgb(227 167 47 / .7); }
+.sq.best { outline: .6cqw solid var(--mint); outline-offset: -.6cqw; }
+.sq.check { background-color: #d9434a; }
+.sq.target { background-image: radial-gradient(circle, rgb(14 26 34 / .45) 17%, transparent 19%); }
+.sq.capture { background-image: radial-gradient(circle, transparent 60%, rgb(14 26 34 / .45) 62%); }
+
+/* board coordinates along the left and bottom edges */
+.sq::before, .sq::after {
+  position: absolute;
+  font: 700 2.4cqw system-ui, sans-serif;
+  -webkit-text-stroke: 0;
+  opacity: .8;
+}
+.sq::before { content: attr(data-rank); top: 3%; left: 5%; }
+.sq::after { content: attr(data-file); bottom: 3%; right: 6%; }
+.sq.light::before, .sq.light::after { color: var(--lapis); }
+.sq.dark::before, .sq.dark::after { color: var(--sand); }
+
+.hint { margin: 0; min-height: 1.4em; color: var(--mint); font-size: 15px; }
+
+.moves {
+  margin: 0;
+  padding: 8px 10px;
+  min-height: 44px;
+  max-height: 84px;
+  overflow-y: auto;
+  background: var(--panel);
+  border-radius: 10px;
+  list-style: none;
+  counter-reset: move;
+  font-variant-numeric: tabular-nums;
+}
+.moves li { display: inline; margin-right: 10px; white-space: nowrap; }
+.moves li::before { counter-increment: move; content: counter(move) ". "; color: var(--muted); }
+
+.tools { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.tools button { padding: 0 4px; font-size: 13px; }
+.tools button:active, .load button:active { background: var(--line); }
+
+dialog {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  max-width: min(92vw, 440px);
+}
+dialog::backdrop { background: rgb(0 0 0 / .6); }
+
+.promo { display: flex; gap: 8px; }
+.promo button {
+  width: 64px; height: 64px;
+  font: 44px/1 "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols 2", sans-serif;
+  color: #121b21;
+  background: var(--sand);
+  border: 0;
+  border-radius: 10px;
+}
+
+.load { display: grid; gap: 10px; width: min(84vw, 400px); }
+.load textarea { width: 100%; background: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 10px; font-family: ui-monospace, Consolas, monospace; font-size: 14px; }
+.load .row { display: flex; gap: 8px; justify-content: flex-end; }
+.load .primary { background: var(--saffron); border-color: var(--saffron); color: #1a1408; font-weight: 700; }
+#loadErr { margin: 0; min-height: 1.2em; color: #ff8f8f; font-size: 14px; }
+
+@media (prefers-reduced-motion: reduce) { #evalFill { transition: none; } }
